@@ -21,6 +21,7 @@ class Order extends Model
         'total_amount',
         'status',
         'payment_method',
+        'payment_channel',
         'payment_reference',
         'paid_at',
         'expires_at',

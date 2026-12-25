@@ -12,7 +12,7 @@ class DuitkuService
      *
      * @return array{payment_url: string, reference: ?string}
      */
-    public function createInvoice(Order $order): array
+    public function createInvoice(Order $order, string $method = 'BC'): array
     {
         $merchantCode = (string) config('duitku.merchant_code');
         $apiKey = (string) config('duitku.api_key');
@@ -26,7 +26,7 @@ class DuitkuService
         $payload = [
             'merchantCode' => $merchantCode,
             'paymentAmount' => $amount,
-            'paymentMethod' => 'VA',
+            'paymentMethod' => $method,
             'merchantOrderId' => $merchantOrderId,
             'productDetails' => 'Bank Soal UT By Shofia',
             'email' => $order->user?->email ?? $order->guest_email,

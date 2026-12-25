@@ -24,4 +24,23 @@ return [
 
     'return_url' => env('DUITKU_RETURN_URL'),
 
+    /*
+    |--------------------------------------------------------------------------
+    | Daftar Metode Pembayaran (kode Duitku => label)
+    |--------------------------------------------------------------------------
+    */
+    'payment_methods' => [
+        'BC' => 'BCA Virtual Account',
+        'M2' => 'Mandiri Virtual Account',
+        'B1' => 'BRI Virtual Account',
+        'S1' => 'BNI Virtual Account',
+        'BT' => 'Permata Virtual Account',
+        'B2' => 'BSI Virtual Account',
+        'SP' => 'QRIS',
+        'OV' => 'OVO',
+        'SA' => 'ShopeePay',
+        'LA' => 'LinkAja',
+        'DA' => 'DANA',
+    ],
+
 ];

@@ -11,6 +11,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Validation\Rule;
 
 class PaymentController extends Controller
 {
@@ -29,6 +30,7 @@ class PaymentController extends Controller
             'course_ids' => ['required', 'array', 'min:1'],
             'course_ids.*' => ['required', 'integer', 'exists:courses,id'],
             'payment_method' => ['required', 'in:duitku'],
+            'payment_channel' => ['required', 'string', Rule::in(array_keys(config('duitku.payment_methods', [])))],
         ];
 
         // Guest checkout wajib menyertakan data kontak.
@@ -48,6 +50,7 @@ class PaymentController extends Controller
         ];
 
         $order = $this->checkout->createOrder($request->user(), $guest, $data['course_ids']);
+        $order->update(['payment_channel' => $data['payment_channel']]);
 
         // Notifikasi ke pemilik saat ada order baru masuk.
         if ($notifyEmail = config('app.order_notification_email')) {
@@ -58,7 +61,7 @@ class PaymentController extends Controller
             }
         }
 
-        $result = $this->duitku->createInvoice($order);
+        $result = $this->duitku->createInvoice($order, $data['payment_channel']);
 
         return redirect()->to($result['payment_url']);
     }
