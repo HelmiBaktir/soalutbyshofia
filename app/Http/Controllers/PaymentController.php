@@ -61,9 +61,49 @@ class PaymentController extends Controller
             }
         }
 
-        $result = $this->duitku->createInvoice($order, $data['payment_channel']);
+        $this->duitku->createInvoice($order, $data['payment_channel']);
 
-        return redirect()->to($result['payment_url']);
+        return redirect()->route('payment.pending', ['order' => $order->id]);
+    }
+
+    /**
+     * Halaman menunggu pembayaran (tombol bayar + cek status).
+     */
+    public function pending(Request $request)
+    {
+        $order = Order::with('items.course')->findOrFail($request->integer('order'));
+
+        return view('payment.pending', compact('order'));
+    }
+
+    /**
+     * Cek status pembayaran Duitku (untuk tombol "Cek Status").
+     */
+    public function checkStatus(Request $request): JsonResponse
+    {
+        $order = Order::findOrFail($request->integer('order'));
+
+        if ($order->status === 'paid') {
+            return response()->json(['status' => 'paid']);
+        }
+
+        $result = $this->duitku->checkStatus((string) $order->id);
+
+        $status = strtolower((string) ($result['transactionStatus'] ?? $result['status'] ?? ''));
+
+        if (in_array($status, ['success', 'settlement', 'settled'], true)) {
+            $this->handleSuccess($order, $result['reference'] ?? $order->payment_reference);
+
+            return response()->json(['status' => 'paid']);
+        }
+
+        if (in_array($status, ['failed', 'canceled', 'cancelled', 'expired'], true)) {
+            $this->checkout->markAsFailed($order);
+
+            return response()->json(['status' => 'failed']);
+        }
+
+        return response()->json(['status' => 'pending']);
     }
 
     /**

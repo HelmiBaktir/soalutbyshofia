@@ -5,7 +5,13 @@
 @section('content')
 <div class="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
 
-    <h1 class="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">Checkout</h1>
+    <div class="flex flex-wrap items-center justify-between gap-3">
+        <h1 class="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">Checkout</h1>
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-4 w-4"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" /></svg>
+            Pembayaran Aman
+        </span>
+    </div>
 
     @if ($courses->isEmpty())
         <div class="mt-8 rounded-xl border border-dashed border-slate-300 bg-white p-12 text-center text-slate-400">

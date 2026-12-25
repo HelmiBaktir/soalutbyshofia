@@ -53,7 +53,10 @@ class DuitkuService
             throw new \RuntimeException('Gagal membuat pembayaran Duitku: '.($data['statusMessage'] ?? $response->body()));
         }
 
-        $order->update(['payment_reference' => $data['reference'] ?? null]);
+        $order->update([
+            'payment_reference' => $data['reference'] ?? null,
+            'payment_url' => $data['paymentUrl'],
+        ]);
 
         return [
             'payment_url' => $data['paymentUrl'],

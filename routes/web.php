@@ -36,6 +36,8 @@ Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout.in
 Route::post('/checkout', [PaymentController::class, 'checkout'])->name('checkout.store');
 Route::post('/payment/duitku/callback', [PaymentController::class, 'duitkuCallback'])->name('payment.duitku.callback');
 Route::get('/payment/success', [PaymentController::class, 'success'])->name('payment.success');
+Route::get('/payment/pending', [PaymentController::class, 'pending'])->name('payment.pending');
+Route::post('/payment/check-status', [PaymentController::class, 'checkStatus'])->name('payment.check-status');
 
 // Download PDF (watermark)
 Route::get('/courses/{course}/download', [DownloadController::class, 'download'])
