@@ -30,13 +30,11 @@ return [
     |--------------------------------------------------------------------------
     */
     'payment_methods' => [
-        'BC' => 'BCA Virtual Account',
         'M2' => 'Mandiri Virtual Account',
-        'B1' => 'BRI Virtual Account',
+        'BR' => 'BRI Virtual Account',
         'S1' => 'BNI Virtual Account',
         'BT' => 'Permata Virtual Account',
         'B2' => 'BSI Virtual Account',
-        'SP' => 'QRIS',
         'OV' => 'OVO',
         'SA' => 'ShopeePay',
         'LA' => 'LinkAja',
